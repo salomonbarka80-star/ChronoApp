@@ -1,0 +1,523 @@
+WindowManager:
+    MainWindow:
+    SecondWindow:
+    ThirdWindow:
+    LastWindow:
+    ServiceEditorMainPage
+    HistoryWindow
+
+
+
+
+
+<MainWindow>:
+    name: "main"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(30)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.97, 0.97, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Header section
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.25
+            padding: [0, dp(10), 0, dp(20)]
+
+            Label:
+                text: "Créateur Chronogramme"
+                font_size: '32sp'
+                bold: True
+                size_hint_y: 0.6
+                halign: 'center'
+                valign: 'middle'
+                color: 0.15, 0.15, 0.2, 1
+                text_size: self.size
+
+            Label:
+                text: "Choisir une opération :"
+                font_size: '20sp'
+                size_hint_y: 0.4
+                halign: 'center'
+                valign: 'middle'
+                color: 0.4, 0.4, 0.5, 1
+                text_size: self.size
+
+        # Buttons Grid
+        GridLayout:
+            cols: 2
+            spacing: dp(20)
+            padding: dp(15)
+            size_hint_y: 0.6
+
+            Button:
+                text: "Editer Les\nServices"
+                font_size: '20sp'
+                bold: True
+                color: 1,1,1,1
+                background_normal: ''
+                background_color: 0,0,0,0
+                size_hint: 1, 1
+                canvas.before:
+                    Color:
+                        rgba: 0.35, 0.7, 0.5, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [30]
+                on_release:
+                    app.root.current = "servicemain"
+                    root.manager.transition.direction = "right"
+
+            Button:
+                text: "Créer Nouveau\nChronogramme"
+                font_size: '20sp'
+                bold: True
+                color: 1,1,1,1
+                background_normal: ''
+                background_color: 0,0,0,0  # Make transparent so canvas handles color
+                size_hint: 1, 1
+                canvas.before:
+                    Color:
+                        rgba: 0.25, 0.6, 0.85, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [30]  # fully rounded edges
+                on_release: root.go_forth()
+            Button:
+                text: "Voir\nL'historique"
+                font_size: '20sp'
+                bold: True
+                color: 1,1,1,1
+                background_normal: ''
+                background_color: 0,0,0,0
+                size_hint: 1, 1
+                canvas.before:
+                    Color:
+                        rgba: 0.8, 0.5, 0.4, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [30]
+                on_release:
+                    app.root.current = "history"
+                    root.manager.transition.direction = "down"
+
+            Widget:  # placeholder for symmetry
+                size_hint: 1, 1
+
+
+<SecondWindow>:
+    name: "second"
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(12)
+        padding: dp(20)
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ==== HEADER BAR ====
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: [dp(12), 0]
+            canvas.before:
+                Color:
+                    rgba: 0.2, 0.6, 0.86, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [0, 0, 12, 12]
+
+            Label:
+                text: "Paramètres de Stage"
+                color: 1, 1, 1, 1
+                font_size: '20sp'
+                bold: True
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+
+
+        Widget:
+            size_hint_y: None
+            height: dp(12)
+
+        # ==== FORM CONTAINER ====
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: (0.85, None)
+            height: self.minimum_height
+            pos_hint: {"center_x": 0.5}
+            padding: dp(20)
+            spacing: dp(16)
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [16]
+
+            # --- Start Date ---
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: dp(80)
+                Label:
+                    text: "Date Initiale"
+                    font_size: '15sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: dp(24)
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    bold: 'true'
+                TextInput:
+                    id: start_date
+                    hint_text: "DD-MM-YYYY"
+                    font_size: '14sp'
+                    background_normal: ''
+                    background_color: 0.6, 0.86, .9, 1
+                    foreground_color: 0,0,0,1
+                    size_hint_y: None
+                    height: dp(44)
+                    multiline: False
+                    padding: [dp(10), dp(10)]
+
+            # --- End Date ---
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: dp(80)
+                Label:
+                    text: "Date Finale"
+                    font_size: '15sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: dp(24)
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    bold: 'true'
+                TextInput:
+                    id: end_date
+                    hint_text: "DD-MM-YYYY"
+                    font_size: '14sp'
+                    background_normal: ''
+                    background_color: 0.6, 0.86, .9, 1
+                    foreground_color: 0,0,0,1
+                    size_hint_y: None
+                    height: dp(44)
+                    multiline: False
+                    padding: [dp(10), dp(10)]
+
+            # --- Saturday ---
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: dp(80)
+                Label:
+                    text: "Travail le Samedi ?"
+                    font_size: '15sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: dp(24)
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    bold: 'true'
+                TextInput:
+                    id: saturdayval
+                    hint_text: "Oui ou Non"
+                    font_size: '14sp'
+                    background_normal: ''
+                    background_color: 0.6, 0.86, .9, 1
+                    foreground_color: 0,0,0,1
+                    size_hint_y: None
+                    height: dp(44)
+                    multiline: False
+                    padding: [dp(10), dp(10)]
+
+            # --- Chrono ID ---
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: dp(80)
+                Label:
+                    text: "Identifiant Chronogramme"
+                    font_size: '15sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: dp(24)
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    bold: 'true'
+                HoverTextInput:
+                    id: chronoid
+                    tooltip_text: "Créez un identifiant ou laissez vide\npour en obtenir un automatiquement"
+                    font_size: '14sp'
+                    background_normal: ''
+                    background_color: 0.6, 0.86, .9, 1
+                    foreground_color: 0,0,0,1
+                    size_hint_y: None
+                    height: dp(44)
+                    multiline: False
+                    padding: [dp(10), dp(10)]
+
+
+        Widget:
+            size_hint_y: None
+            height: dp(12)
+
+        # ==== ACTION BUTTONS ====
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            spacing: dp(20)
+            padding: [dp(40), 0, dp(40), 0]
+
+            Button:
+                text: "<--    Retour"
+                background_normal: ''
+                background_color: 0.25, 0.55, 0.85, 1
+                color: 1, 1, 1, 1
+                size_hint_y: None
+                height: dp(46)
+                canvas.before:
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                on_release:
+                    app.root.current = "main"
+                    root.manager.transition.direction = "right"
+
+            Button:
+                text: "Effacer"
+                background_normal: ''
+                background_color: 0.86, 0.4, 0.4, 1
+                color: 1, 1, 1, 1
+                size_hint_y: None
+                height: dp(46)
+                canvas.before:
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                on_release:
+                    start_date.text = ""
+                    end_date.text = ""
+                    saturdayval.text = ""
+                    chronoid.text = ""
+
+            Button:
+                text: "Valider"
+                background_normal: ''
+                background_color: 0.3, 0.7, 0.5, 1
+                color: 1, 1, 1, 1
+                size_hint_y: None
+                height: dp(46)
+                canvas.before:
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                on_release:
+                    root.validate_and_submit()
+
+
+<ThirdWindow>
+    name: "third"
+
+
+<FifthWindow>
+    name: "fifth"
+
+<ActivityList>
+    name: "activities"
+
+    BoxLayout:
+        id: box_activ
+        orientation: "vertical"
+        spacing: dp(12)
+        padding: [dp(16), dp(12), dp(16), dp(16)]
+        canvas.before:
+            Color:
+                rgba: 0.96, 0.97, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            spacing: dp(8)
+            padding: [dp(8), 0, dp(8), 0]
+            canvas.before:
+                Color:
+                    rgba: 0.2, 0.6, 0.86, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                text: "Retour"
+                size_hint_x: None
+                width: dp(110)
+                height: dp(40)
+                pos_hint: {'center_y':0.5}
+                background_normal: ''
+                background_color: 0.2, 0.6, 0.86, 1
+                color: 1,1,1,1
+                on_press: root.define_back()
+
+            Label:
+                text: "Liste des Activities"
+                color: 1, 1, 1, 1
+                bold: True
+                font_size: '18sp'
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+
+            Widget:   # pushes header title to left, keeps a clean look
+                size_hint_x: 0.2
+
+        # Subtitle / small spacer
+        Label:
+            text: "Below are the activity names and their IDs"
+            size_hint_y: None
+            height: dp(26)
+            color: 0.2, 0.2, 0.2, 1
+            font_size: '14sp'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+
+        # Scrollable list area
+        ScrollView:
+            id: activ_scroll
+            do_scroll_x: False
+            do_scroll_y: True
+            bar_width: dp(6)
+
+
+        # footer spacer (mirrors style from other screens)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(12)
+            canvas.before:
+                Color:
+                    rgba: 0, 1, 0, .8
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+<LastWindow>
+
+    name: 'lastwindow'
+
+    BoxLayout:
+
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(20)
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.95, 0.97, 1  # Light subtle background
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "PDF Genere"
+            font_size: '36sp'
+            bold: True
+            size_hint: 1, 0.15
+            halign: 'center'
+            valign: 'middle'
+            color: 0.1, 0.1, 0.1, 1
+            text_size: self.size
+
+        BoxLayout:
+            spacing: dp(30)
+            padding: dp(20)
+            size_hint: 1, 0.5
+            orientation: 'vertical'
+
+            Button:
+                text: "Fermer L'application"
+                font_size: '24sp'
+                color: 1, 1, 1, 1
+                background_normal: ''
+                background_color: 0.2, 0.6, 0.86, 1
+                size_hint: .5, 1
+                pos_hint: {"center_x": 0.5}
+                canvas.before:
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+                on_release:
+                    root.restart_app()
+
+            Button:
+                text: "<--      Retour"
+                font_size: '24sp'
+                color: 1, 1, 1, 1
+                background_normal: ''
+                background_color: 0.2, 0.6, 0.86, 1
+                size_hint: .5, 1
+                pos_hint: {"center_x": 0.5}
+                canvas.before:
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+                on_release:
+                    app.root.current = "second"
+                    root.manager.transition.direction = "right"
+
+            Button:
+                text: "Generer Grand Chronogramme"
+                font_size: '24sp'
+                color: 1, 1, 1, 1
+                background_normal: ''
+                background_color: 0.2, 0.6, 0.86, 1
+                size_hint: .5, 1
+                pos_hint: {"center_x": 0.5}
+                canvas.before:
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+                on_release:
+                    root.generate_schedule_xlsx_bytes()
+
+<ServiceEditorMainPage>
+    name: "servicemain"
+
+<HistoryWindow>
+    name: "history"
